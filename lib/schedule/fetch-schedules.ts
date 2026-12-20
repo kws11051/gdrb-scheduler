@@ -4,7 +4,7 @@ import { parseScheduleCsv } from "./parse"
 import type { ScheduleItem } from "./types"
 
 const FALLBACK_SHEET_CSV_URL =
-  "https://docs.google.com/spreadsheets/d/1P--wtuvsTjwTc4ry_fk7GSQmgqqXL9QSUF0ZHNBtw24/export?format=csv&gid=0"
+  "https://docs.google.com/spreadsheets/d/1WWlUQ_FI6kFE3C7mDh0nPicLIhHMAhvjGQbmo2-vAos/export?format=csv&gid=0"
 
 export class ScheduleFetchError extends Error {
   constructor(message: string) {
