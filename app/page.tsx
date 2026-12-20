@@ -1,19 +1,40 @@
-import { Button } from "@/components/ui/button"
+import { Suspense } from "react"
 
-export default function Page() {
-  return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+import { ScheduleDashboard } from "@/components/dashboard/schedule-dashboard"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import {
+  getSchedules,
+  ScheduleFetchError,
+} from "@/lib/schedule/fetch-schedules"
+import { refreshSchedules } from "@/app/actions"
+
+export default async function Page() {
+  try {
+    const { items, fetchedAt } = await getSchedules()
+    return (
+      <Suspense fallback={null}>
+        <ScheduleDashboard items={items} fetchedAt={fetchedAt} />
+      </Suspense>
+    )
+  } catch (error) {
+    const message =
+      error instanceof ScheduleFetchError
+        ? error.message
+        : "일정 데이터를 불러오는 중 오류가 발생했습니다."
+
+    return (
+      <div className="mx-auto flex max-w-lg flex-col gap-4 p-6">
+        <Alert variant="destructive">
+          <AlertTitle>데이터를 불러올 수 없습니다</AlertTitle>
+          <AlertDescription>{message}</AlertDescription>
+        </Alert>
+        <form action={refreshSchedules}>
+          <Button type="submit" variant="outline">
+            다시 시도
+          </Button>
+        </form>
       </div>
-    </div>
-  )
+    )
+  }
 }

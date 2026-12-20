@@ -1,8 +1,10 @@
-import { Geist, Geist_Mono, IBM_Plex_Sans, Merriweather } from "next/font/google"
+import { Geist_Mono, IBM_Plex_Sans, Merriweather } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { DirectionProvider } from "@/components/ui/direction"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
 
 const merriweatherHeading = Merriweather({subsets:['latin'],variable:'--font-heading'});
 
@@ -20,12 +22,23 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ko"
+      dir="rtl"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", ibmPlexSans.variable, merriweatherHeading.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-sans",
+        ibmPlexSans.variable,
+        merriweatherHeading.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="bg-background text-foreground min-h-svh">
+        <ThemeProvider>
+          <DirectionProvider direction="rtl">
+            <TooltipProvider>{children}</TooltipProvider>
+          </DirectionProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
